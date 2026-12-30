@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "docker:disableMajor",
+    ":dependencyDashboardApproval",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    ":semanticCommitScopeDisabled"
+  ],
+  "automerge": false,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "dependencyDashboard": true,
+  "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "automerge": false,
+    "groupName": "security updates",
+    "groupSlug": "security-updates",
+    "labels": ["dependencies", "security"],
+    "separateMajorMinor": false
+  },
+  "packageRules": [
+    {
+      "matchJsonata": ["$not($exists(vulnerabilityFixVersion))"],
+      "groupName": "all dependencies",
+      "groupSlug": "all",
+      "automerge": false,
+      "minimumReleaseAge": "14 days",
+      "recreateWhen": "never",
+      "separateMajorMinor": true,
+      "separateMinorPatch": false
+    },
+    {
+      "matchManagers": ["gomod"],
+      "postUpdateOptions": ["gomodTidy"]
+    }
+  ],
+  "github-actions": {
+    "enabled": true
+  },
+  "prHourlyLimit": 0
+}
